@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export default function TalentGrid() {
   const talents = [
@@ -43,9 +44,9 @@ export default function TalentGrid() {
           <h2 className="text-3xl md:text-[40px] font-bold text-brand-darkText mb-3 tracking-tight">Meet Our Vetted Talent, Ready to Join Your Team</h2>
           <p className="text-brand-grayText font-medium">From Product Designers to Analysts, our candidates are trained, screened, and available to help your business grow—today.</p>
         </div>
-        <button className="bg-brand-gold hover:bg-brand-goldHover text-white px-6 py-2.5 rounded-lg font-semibold flex items-center gap-2 transition-colors whitespace-nowrap shadow-sm">
+        <Link to="/browse" className="bg-brand-gold hover:bg-brand-goldHover text-white px-6 py-2.5 rounded-lg font-semibold flex items-center gap-2 transition-colors whitespace-nowrap shadow-sm">
           Browse talent  <ArrowRight className="w-4 h-4" />
-        </button>
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

@@ -1,23 +1,33 @@
-import { Search, ShoppingBag, User } from 'lucide-react';
+import { Search, ShoppingBag } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
 
 export default function Navbar() {
+  const location = useLocation();
+  const isBrowse = location.pathname === '/browse';
+
   return (
     <nav className="w-full bg-white border-b border-gray-100 py-4 px-6 md:px-12 flex items-center justify-between sticky top-0 z-50">
       <div className="flex items-center gap-8">
-        <div className="flex items-center gap-2 cursor-pointer">
+        <Link to="/" className="flex items-center gap-2 cursor-pointer">
           {/* Logo Placeholder */}
           <div className="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center bg-white shadow-sm overflow-hidden">
              <div className="text-brand-gold font-serif italic text-2xl font-bold tracking-tighter leading-none" style={{textShadow: "1px 1px 2px rgba(0,0,0,0.2)"}}>M</div>
           </div>
-        </div>
+        </Link>
         
         <div className="hidden md:flex items-center gap-8 text-sm font-semibold text-brand-darkText">
-          <a href="#" className="text-brand-goldHover border-b border-brand-goldHover pb-1">Home</a>
-          <a href="#" className="hover:text-brand-gold transition-colors pb-1">Browse Talent</a>
-          <a href="#" className="hover:text-brand-gold transition-colors pb-1">Membership Plan</a>
-          <a href="#" className="hover:text-brand-gold transition-colors flex items-center gap-1 pb-1">
-            All Pages <span className="text-xs text-gray-400">▼</span>
-          </a>
+          <Link to="/" className={`${!isBrowse && location.pathname !== '/about' && location.pathname !== '/membership' && location.pathname !== '/contact' ? "text-brand-goldHover border-b border-brand-goldHover" : "hover:text-brand-goldHover transition-colors"} pb-1`}>Home</Link>
+          <Link to="/browse" className={`${isBrowse ? "text-brand-goldHover border-b border-brand-goldHover" : "hover:text-brand-gold transition-colors"} pb-1`}>Browse Talent</Link>
+          <Link to="/membership" className={`${location.pathname === '/membership' ? "text-brand-goldHover border-b border-brand-goldHover" : "hover:text-brand-gold transition-colors"} pb-1`}>Membership Plan</Link>
+          <div className="relative group cursor-pointer pb-1">
+             <div className={`flex items-center gap-1 hover:text-brand-gold transition-colors ${location.pathname === '/about' || location.pathname === '/contact' ? 'text-brand-goldHover' : ''}`}>
+               All Pages <span className="text-[10px] text-gray-400">▼</span>
+             </div>
+             <div className="absolute top-full left-0 w-40 bg-white border border-gray-100 shadow-xl rounded-lg py-2 mt-2 opacity-0 group-hover:opacity-100 invisible group-hover:visible transition-all pointer-events-none group-hover:pointer-events-auto z-50">
+               <Link to="/about" className={`block px-4 py-2 hover:bg-gray-50 transition-colors ${location.pathname === '/about' ? 'text-brand-gold' : 'text-brand-grayText'}`}>About Us</Link>
+               <Link to="/contact" className={`block px-4 py-2 hover:bg-gray-50 transition-colors ${location.pathname === '/contact' ? 'text-brand-gold' : 'text-brand-grayText'}`}>Contact Us</Link>
+             </div>
+          </div>
         </div>
       </div>
 

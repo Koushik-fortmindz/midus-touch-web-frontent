@@ -1,28 +1,29 @@
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import UniversityTicker from './components/UniversityTicker';
-import TalentGrid from './components/TalentGrid';
-import Features from './components/Features';
-import SmartHiringBanner from './components/SmartHiringBanner';
-import Testimonial from './components/Testimonial';
-import Pricing from './components/Pricing';
-import Faq from './components/Faq';
 import Footer from './components/Footer';
+import Home from './pages/Home';
+import BrowseTalent from './pages/BrowseTalent';
+import About from './pages/About';
+import Membership from './pages/Membership';
+import ContactUs from './pages/ContactUs';
 
 function App() {
   return (
-    <div className="min-h-screen bg-white">
-      <Navbar />
-      <Hero />
-      <UniversityTicker />
-      <TalentGrid />
-      <Features />
-      <SmartHiringBanner />
-      <Testimonial />
-      <Pricing />
-      <Faq />
-      <Footer />
-    </div>
+    <Router>
+      <div className="min-h-screen bg-white flex flex-col font-sans">
+        <Navbar />
+        <main className="flex-1 text-left">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/browse" element={<BrowseTalent />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/membership" element={<Membership />} />
+            <Route path="/contact" element={<ContactUs />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </Router>
   );
 }
 
